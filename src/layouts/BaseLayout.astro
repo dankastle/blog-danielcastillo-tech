@@ -1,0 +1,64 @@
+---
+import '@fontsource/ibm-plex-mono/400.css';
+import '@fontsource/ibm-plex-mono/500.css';
+import '@fontsource/ibm-plex-mono/600.css';
+import '@fontsource/ibm-plex-sans/400.css';
+import '@fontsource/ibm-plex-sans/500.css';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  description?: string;
+}
+const { title, description = 'Notas de infraestructura: Linux, Cloud y DevSecOps.' } = Astro.props;
+---
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · daniel@blog</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="alternate" type="application/rss+xml" title="RSS" href="/rss.xml" />
+  </head>
+  <body>
+    <header class="site-header">
+      <p class="prompt">
+        <span class="user">daniel@blog</span><span class="path">:~$</span>
+        <span class="cmd" id="prompt-cmd"></span><span class="prompt-cursor" aria-hidden="true"></span>
+      </p>
+      <nav class="site-nav">
+        <a href="/">posts</a>
+        <a href="/rss.xml">rss</a>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>Daniel Castillo — Platform / Infrastructure Engineer. Contenido bajo CC BY 4.0 salvo que se indique lo contrario.</p>
+    </footer>
+    <script>
+      const el = document.getElementById('prompt-cmd');
+      const text = 'cat posts.log';
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      if (el) {
+        if (reduceMotion) {
+          el.textContent = text;
+        } else {
+          let i = 0;
+          const type = () => {
+            if (i <= text.length) {
+              el.textContent = text.slice(0, i);
+              i++;
+              setTimeout(type, 45);
+            }
+          };
+          type();
+        }
+      }
+    </script>
+  </body>
+</html>

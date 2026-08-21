@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('posts', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+<BaseLayout title="Inicio">
+  <ul class="post-list">
+    {posts.map((post) => (
+      <li>
+        <span class={`status-dot ${post.data.draft ? 'draft' : 'live'}`} aria-hidden="true">
+          {post.data.draft ? '○' : '●'}
+        </span>
+        <div class="post-row-main">
+          <a class="post-title" href={`/posts/${post.id}/`}>{post.data.title}</a>
+          <div class="post-meta">
+            <time datetime={post.data.pubDate.toISOString()}>
+              {post.data.pubDate.toISOString().slice(0, 10)}
+            </time>
+            {post.data.draft && <span>draft</span>}
+            {post.data.tags.slice(0, 3).map((tag) => (
+              <span class="tag-chip">{tag}</span>
+            ))}
+          </div>
+        </div>
+      </li>
+    ))}
+  </ul>
+</BaseLayout>
