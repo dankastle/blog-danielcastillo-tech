@@ -1,0 +1,46 @@
+---
+/**
+ * Comentarios con Giscus (GitHub Discussions).
+ *
+ * Para activarlos, reemplaza REPO_ID y CATEGORY_ID con los valores que
+ * muestra https://giscus.app una vez habilitadas las Discussions y creada
+ * la categoría (ver README, sección "Comentarios").
+ *
+ * Mientras alguno de los dos IDs siga en "PENDIENTE", el componente no
+ * renderiza nada, así que el sitio se puede desplegar sin mostrar un
+ * widget roto.
+ */
+const REPO = 'dankastle/blog-danielcastillo-tech';
+const REPO_ID = 'R_kgDOT_-Wdg';
+const CATEGORY = 'Announcements';
+const CATEGORY_ID = 'DIC_kwDOT_-Wds4DOD_s';
+
+const enabled = !REPO_ID.startsWith('PENDIENTE') && !CATEGORY_ID.startsWith('PENDIENTE');
+---
+{enabled && (
+  <section class="comments" aria-labelledby="comments-title">
+    <h2 id="comments-title" class="comments-title">comentarios</h2>
+    <p class="comments-note">
+      Los comentarios viven en GitHub Discussions: necesitas una cuenta de GitHub
+      para escribir. Al cargarlos se contactan <code>giscus.app</code> y <code>github.com</code>.
+    </p>
+    <script
+      is:inline
+      src="https://giscus.app/client.js"
+      data-repo={REPO}
+      data-repo-id={REPO_ID}
+      data-category={CATEGORY}
+      data-category-id={CATEGORY_ID}
+      data-mapping="pathname"
+      data-strict="1"
+      data-reactions-enabled="1"
+      data-emit-metadata="0"
+      data-input-position="top"
+      data-theme="transparent_dark"
+      data-lang="es"
+      data-loading="lazy"
+      crossorigin="anonymous"
+      async
+    ></script>
+  </section>
+)}

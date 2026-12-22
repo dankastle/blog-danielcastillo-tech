@@ -239,6 +239,37 @@ article h1 {
 
 .prose ul, .prose ol { padding-left: 1.4rem; }
 
+/* ---- Comentarios (Giscus) ---- */
+.comments {
+  margin-top: 3rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--panel-border);
+}
+
+.comments-title {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  color: var(--paper);
+}
+
+.comments-title::before {
+  content: '$ ';
+  color: var(--signal);
+}
+
+.comments-note {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--dim);
+  margin: 0 0 1.25rem;
+}
+
+.comments-note code {
+  color: var(--signal);
+}
+
 /* ---- Footer ---- */
 .site-footer {
   margin-top: 3.5rem;

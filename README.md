@@ -111,5 +111,29 @@ no con Terraform en este proyecto:
 - [ ] Diseño visual definitivo (tipografía, paleta, layout — placeholder
       actual es solo funcional)
 - [ ] Migrar los 5 posts reales y ajustar bloques de código
-- [ ] Decidir si quieres comentarios (Giscus vía GitHub Discussions es
-      la opción más simple y gratuita para un sitio estático)
+- [x] Comentarios con Giscus (ver sección 5; falta pegar los dos IDs)
+
+## 5. Comentarios (Giscus)
+
+Los comentarios usan [Giscus](https://giscus.app/es): cada post se enlaza a
+una Discussion del propio repo, así que no hay base de datos ni cuenta extra.
+El componente es `src/components/Giscus.astro` y se muestra al final de cada post.
+
+Mientras `REPO_ID` o `CATEGORY_ID` valgan `PENDIENTE`, el componente no
+renderiza nada.
+
+1. **Activar Discussions**: repo → Settings → General → Features → Discussions.
+2. **Crear la categoría**: pestaña Discussions → icono de lápiz junto a
+   Categories → New category → nombre `Announcements` (la que trae GitHub por defecto, formato **Announcement**)
+   (solo tú y las apps pueden abrir hilos; los lectores solo responden).
+3. **Instalar la app**: https://github.com/apps/giscus → Install → solo este repo.
+4. **Obtener los IDs**: en https://giscus.app/es escribe el repo
+   `dankastle/blog-danielcastillo-tech`, elige la categoría `Announcements`
+   y copia `data-repo-id` y `data-category-id` del script generado.
+5. **Pegarlos** en `src/components/Giscus.astro` (constantes `REPO_ID` y `CATEGORY_ID`),
+   commit y push a `main`; el workflow despliega solo.
+6. **Moderar**: los hilos aparecen en la pestaña Discussions; ahí puedes
+   ocultar, borrar o bloquear. Notificaciones: Watch → Custom → Discussions.
+
+Nota: el mapeo es por `pathname`, así que si cambias el slug de un post
+se pierde el hilo asociado (queda huérfano en Discussions).
