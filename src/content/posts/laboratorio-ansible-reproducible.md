@@ -1,12 +1,12 @@
 ---
-title: "Que aprendí de mi laboratorio de Ansible reproducible"
+title: "Qué aprendí de mi laboratorio de Ansible reproducible"
 description: "Bitácora de la primera fase de mi plan de aprendizaje: entorno aislado con uv, un role con variables por familia, idempotencia y ansible-lint."
-pubDate: 2026-12-21
+pubDate: 2026-12-28
 tags: ["ansible", "linux", "iac", "uv", "devops"]
 draft: false
 ---
 
-Hace dos semanas decidí retomar este blog luego de más de cuatro años, para ello vovli a armar un laboratorio propio, reproducible, y un plan de 12 semanas que gira alrededor de un solo proyecto integrador, mi infraestructura como código.
+Hace dos semanas decidí retomar este blog luego de más de cuatro años, para ello volví a armar un laboratorio propio, reproducible, y un plan de 12 semanas que gira alrededor de un solo proyecto integrador, mi infraestructura como código.
 
 El plan tiene cuatro fases, con un máximo de 3 horas diarias de lunes a viernes:
 
