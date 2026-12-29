@@ -239,6 +239,29 @@ article h1 {
 
 .prose ul, .prose ol { padding-left: 1.4rem; }
 
+.prose table {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.92rem;
+}
+
+.prose th, .prose td {
+  border: 1px solid var(--panel-border);
+  padding: 0.5rem 0.75rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.prose th {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--panel);
+}
+
 /* ---- Comentarios (Giscus) ---- */
 .comments {
   margin-top: 3rem;
